@@ -1,0 +1,35 @@
+# Default values for kaufeedback.
+# This is a YAML-formatted file.
+
+replicaCount: 2
+
+postgres:
+  image: postgres:15-alpine
+  db: kaufeedback
+  user: postgres
+  password: postgrespassword
+  storage: 1Gi
+
+backend:
+  image: kaufeedback-backend:latest
+  port: 5000
+  adminEmail: admin@kaufeedback.com
+  adminPassword: admin123
+
+frontend:
+  image: kaufeedback-frontend:latest
+  port: 80
+
+jwtSecret: "super_secret_jwt_token_key_12345"
+
+ingress:
+  enabled: true
+  className: "nginx"
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+    nginx.ingress.kubernetes.io/use-regex: "true"
+  hosts:
+    - host: kaufeedback.local
+      paths:
+        - path: /
+          pathType: Prefix

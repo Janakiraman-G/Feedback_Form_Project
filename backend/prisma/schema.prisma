@@ -1,0 +1,58 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider      = "prisma-client-js"
+}
+
+model AdminUser {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Location {
+  id              String          @id @default(uuid())
+  name            String          @unique
+  feedbackEntries FeedbackEntry[]
+  createdAt       DateTime        @default(now())
+}
+
+model Department {
+  id              String          @id @default(uuid())
+  name            String          @unique
+  services        Service[]
+  feedbackEntries FeedbackEntry[]
+  createdAt       DateTime        @default(now())
+}
+
+model Service {
+  id              String          @id @default(uuid())
+  name            String
+  departmentId    String
+  department      Department      @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  feedbackEntries FeedbackEntry[]
+  createdAt       DateTime        @default(now())
+
+  @@unique([name, departmentId])
+}
+
+model FeedbackEntry {
+  id           String     @id @default(uuid())
+  patientName  String?
+  age          Int
+  visitType    String
+  rating       Int
+  comments     String?
+  locationId   String
+  location     Location   @relation(fields: [locationId], references: [id])
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id])
+  serviceId    String
+  service      Service    @relation(fields: [serviceId], references: [id])
+  createdAt    DateTime   @default(now())
+}

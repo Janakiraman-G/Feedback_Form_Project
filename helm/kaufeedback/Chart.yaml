@@ -1,0 +1,6 @@
+apiVersion: v2
+name: kaufeedback
+description: A Helm chart for the QR-Based Patient Feedback System (KauFeedback)
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
