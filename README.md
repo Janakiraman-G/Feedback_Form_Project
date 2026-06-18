@@ -158,7 +158,3 @@ If you prefer running without Docker:
 | **GET** | `/metrics` | Prometheus scraper endpoint | No |
 
 ---
-
-## 🛡️ License
-
-This project is open-source and licensed under the [MIT License](LICENSE).
